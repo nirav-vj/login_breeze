@@ -14,7 +14,6 @@ class Contact extends Model
         'address',
         'interests',
         'skills',
-        'skills',
         'images',
         'user_id'
     ];
@@ -24,7 +23,7 @@ class Contact extends Model
      */
     public function user()
     {
-        return $this->belongsTo(\App\Models\User::class);
+        return $this->belongsTo(User::class);
     }
 
     protected $casts = [

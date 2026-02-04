@@ -40,7 +40,7 @@ class ContactController extends Controller
 
         $input['user_id'] = auth()->id();
 
-        \App\Models\Contact::create($input);
+        Contact::create($input);
 
         return redirect()
             ->route('contacts.index')
@@ -50,7 +50,7 @@ class ContactController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(\App\Models\Contact $contact)
+    public function show(Contact $contact)
     {
         return view('contacts.show', compact('contact'));
     }
@@ -58,9 +58,9 @@ class ContactController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(\App\Models\Contact $contact)
+    public function edit(Contact $contact)
     {
-        $contacts = \App\Models\Contact::all();
+        $contacts = Contact::all();
         return view('contacts.edit', compact('contact', 'contacts'));
     }
 
@@ -90,7 +90,7 @@ class ContactController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(\App\Models\Contact $contact)
+    public function destroy(Contact $contact)
     {
         $contact->delete();
 
