@@ -5,7 +5,7 @@
     <div class="py-12">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-md-8">
+                <div class="col-md-7">
                     <div class="card">
                         <div class="card-header">Edit Contact</div>
                         <div class="card-body">
@@ -16,8 +16,7 @@
 
                                 <div class="form-group">
                                     <label>Name:</label>
-                                    <input type="text" name="name" class="form-control" placeholder="Name"
-                                        value="{{ $contact->name }}">
+                                    <input type="text" name="name" class="form-control" placeholder="Name" value="{{ $contact->name }}">
                                     @error('name')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
@@ -25,8 +24,7 @@
 
                                 <div class="form-group">
                                     <label>Email:</label>
-                                    <input type="email" name="email" class="form-control" placeholder="Email"
-                                        value="{{ $contact->email }}">
+                                    <input type="email" name="email" class="form-control" placeholder="Email" value="{{ $contact->email }}">
                                     @error('email')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
@@ -34,8 +32,7 @@
 
                                 <div class="form-group">
                                     <label>Phone:</label>
-                                    <input type="number" name="phone" class="form-control" placeholder="Phone"
-                                        value="{{ $contact->phone }}">
+                                    <input type="number" name="phone" class="form-control" placeholder="Phone" value="{{ $contact->phone }}">
                                     @error('phone')
                                         <span class="text-danger">{{ $message }}</span>
                                     @enderror
@@ -55,6 +52,8 @@
                                         {{ $contact->gender == 'Male' ? 'checked' : '' }}> Male
                                     <input type="radio" name="gender" value="Female"
                                         {{ $contact->gender == 'Female' ? 'checked' : '' }}> Female
+                                    <input type="radio" name="gender" value="Other"
+                                        {{ $contact->gender == 'Other' ? 'checked' : '' }}> Other
                                     @error('gender')
                                         <div class="text-danger">{{ $message }}</div>
                                     @enderror

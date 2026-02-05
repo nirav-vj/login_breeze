@@ -29,6 +29,7 @@ class UpdateContactRequest extends FormRequest
             'address' => 'required',
             'interests' => 'required|array',
             'skills' => 'required|array',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
     }
 }

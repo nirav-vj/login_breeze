@@ -31,7 +31,8 @@ class ContactController extends Controller
      */
     public function store(StoreContactRequest $request)
     {
-        $validated = $request->validated();
+        $request->validated();
+
         $input = $request->except('images');
 
         if ($request->hasFile('images')) {
@@ -42,9 +43,8 @@ class ContactController extends Controller
 
         Contact::create($input);
 
-        return redirect()
-            ->route('contacts.index')
-            ->with('success', 'Contact created successfully.');
+        return redirect()->route('contacts.index')
+                         ->with('success', 'Contact created successfully.');
     }
 
     /**
@@ -61,7 +61,7 @@ class ContactController extends Controller
     public function edit(Contact $contact)
     {
         $contacts = Contact::all();
-        return view('contacts.edit', compact('contact', 'contacts'));
+        return view('contacts.edit', compact('contact'));
     }
 
     /**
@@ -69,8 +69,7 @@ class ContactController extends Controller
      */
     public function update(UpdateContactRequest $request, Contact $contact)
     {
-        // Validation handled by UpdateContactRequest
-        $validated = $request->validated();
+        $request->validated();
 
         $input = $request->except('images');
 
@@ -82,9 +81,8 @@ class ContactController extends Controller
 
         $contact->update($input);
 
-        return redirect()
-            ->route('contacts.index')
-            ->with('success', 'Contact updated successfully');
+        return redirect()->route('contacts.index')
+                         ->with('success', 'Contact updated successfully');
     }
 
     /**
@@ -94,8 +92,7 @@ class ContactController extends Controller
     {
         $contact->delete();
 
-        return redirect()
-            ->route('contacts.index')
-            ->with('success', 'Contact deleted successfully');
+        return redirect()->route('contacts.index')
+                        ->with('success', 'Contact deleted successfully');
     }
 }
